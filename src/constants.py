@@ -1,5 +1,3 @@
-# ─── Langues disponibles ───────────────────────────────────────────────────────
-
 LANGUAGES: list[str] = ["ES", "UK", "DE", "IT", "NL", "PL", "SE"]
 
 LANG_NAMES: dict[str, str] = {
@@ -22,30 +20,23 @@ LANG_MARKETS: dict[str, str] = {
     "SE": "Amazon.se",
 }
 
-# ─── Google Sheet — colonnes (A:H) ────────────────────────────────────────────
-# A=ASIN  B=Titres  C=BP1  D=BP2  E=BP3  F=BP4  G=BP5  H=Description
-
 DEFAULT_SCOPES: list[str] = [
     "https://www.googleapis.com/auth/spreadsheets.readonly",
     "https://www.googleapis.com/auth/drive.readonly",
 ]
 
-COL_ASIN  = 0  # A
-COL_TITRE = 1  # B
-COL_BP1   = 2  # C
-COL_BP2   = 3  # D
-COL_BP3   = 4  # E
-COL_BP4   = 5  # F
-COL_BP5   = 6  # G
-COL_DESC  = 7  # H
-
-# ─── Seuils de validation ─────────────────────────────────────────────────────
+COL_ASIN  = 0
+COL_TITRE = 1
+COL_BP1   = 2
+COL_BP2   = 3
+COL_BP3   = 4
+COL_BP4   = 5
+COL_BP5   = 6
+COL_DESC  = 7
 
 TITRE_MIN, TITRE_MAX = 175, 185
 BP_MIN,    BP_MAX    = 185, 240
 DESC_MIN,  DESC_MAX  = 700, 900
-
-# ─── Mots fonctionnels par langue (minuscules dans les titres) ─────────────────
 
 TITLE_LOWERCASE_WORDS: dict[str, set[str]] = {
     "ES": {"a","ante","bajo","con","contra","de","del","desde","durante","el","en",
@@ -73,33 +64,20 @@ TITLE_LOWERCASE_WORDS: dict[str, set[str]] = {
            "via","vid","över"},
 }
 
-# ─── Mots-sentinelles français à détecter dans les traductions ────────────────
-
 FR_SENTINEL_WORDS: set[str] = {
-    # Articles / déterminants
     "le","la","les","un","une","des","du","de","ce","cet","cette","ces",
-    # Prépositions
     "pour","par","sur","sous","dans","avec","sans","entre","vers","chez",
     "avant","après","depuis","pendant","contre","selon","malgré",
-    # Conjonctions
     "et","ou","mais","donc","or","ni","car","que","quand","si","comme",
-    # Adverbes fréquents
     "très","plus","aussi","bien","tout","tous","toute","toutes","encore",
     "déjà","souvent","toujours","jamais","même","ainsi","notamment","également",
-    # Pronoms
     "votre","notre","son","sa","ses","leur","leurs","qui","quoi","dont","où",
-    # Verbes courants oubliés
     "est","sont","avoir","être","faire","permet","garantit","assure","offre",
     "inclus","comprend","disponible","grâce",
-    # Adjectifs typiquement oubliés
     "qualité","haute","compatible","idéal","idéale","parfait","parfaite",
 }
 
-# ─── Mots ambigus cross-langue (existent FR + langue cible, sens différent) ───
-# Ces mots ne sont pas ignorés mais soumis à une vérification contextuelle via LLM.
-
 CROSS_LANG_AMBIGUOUS: dict[str, dict] = {
-    # ── Ambigus FR / ES ───────────────────────────────────────────────────────
     "de":    {"langs": ["ES","DE","NL","IT","PL","SE"],
               "hint": "suivi d'un nom commun français ou d'un infinitif français"},
     "la":    {"langs": ["ES","IT"],
